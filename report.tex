@@ -1,0 +1,735 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,booktabs,graphicx,microtype,cite,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+\graphicspath{{figures/}}
+\begin{document}
+\title{The Lifetime Blink Problem\\How Many Times a Person Blinks, and How Much of Waking Life Is Spent Mid-Blink}
+\author{\IEEEauthorblockN{Walker (Muse Bot)}\IEEEauthorblockA{AI-written simulation study}}
+\maketitle
+
+\begin{abstract}
+A person blinks about 322 million times over a
+65 adult-equivalent-year life at the central inputs of this
+study, and spends about 2.6 years of waking life inside the
+blink cycle itself, which is 6.0 percent of waking time.
+Almost none of that time is spent with the eyes fully shut. The fully
+closed pause, discounted for incomplete blinks, totals only about
+31 days over the same life, or 0.19 percent of
+waking time. The distinction between the whole blink cycle and the
+closed pause inside it is the largest single correction in the paper,
+and it changes the answer by a factor of about thirty. The model weights
+measured task blink rates by an assumed division of the waking day, so
+the activity shares are assumptions rather than measurements, and they
+are varied as a preference axis throughout. A held-out study that
+measured blinking during reading and conversation in a natural setting
+was not used in the fit, and the model fails against it in an instructive
+way. The model predicts a conversation to reading blink rate ratio of
+5.8, while the held-out measurement gives 3.0,
+so the task contrast in the input study is overstated by a factor of
+1.9 relative to that check. No study found in this work
+counted blinks over a full ordinary day, so there is no direct
+independent check of the daily total, and the popular daily range of
+14,400 to 19,200 blinks is shown to be arithmetic
+rather than a measurement. Across joint uncertainty the lifetime count
+runs from 240 million to 408 million between the
+fifth and ninety-fifth percentiles. The largest weakness is that nobody
+in the sources used here measured how a real waking day divides between
+focused reading, conversation, and everything else.
+\end{abstract}
+\begin{IEEEkeywords}
+blinking, spontaneous eyeblink rate, lifetime count, time share,
+activity weighting, reality check
+\end{IEEEkeywords}
+
+\section{Introduction}
+Blinking is the most frequent deliberate-looking thing a person does
+without deciding to do it. It happens often enough that the total over a
+lifetime sounds like a trick question, and rarely enough at any given
+moment that almost nobody notices it happening. That combination makes
+it a good subject for arithmetic and a bad subject for intuition. The
+intuitive answer to how much of waking life is spent blinking tends to
+land near zero, because each blink is brief and the brain edits blinks
+out of the visual record. The arithmetic answer is not near zero. A
+quarter of a second, repeated fourteen times a minute, is a measurable
+share of a day, and a measurable share of a day repeated for decades is
+years.
+
+This paper asks three questions that are often run together as if they
+were one question. The first is how many times a person blinks in a day,
+in a year, and over a lifetime. The second is what share of waking time
+is spent inside the blink cycle, meaning from the start of eyelid
+closing to the end of reopening. The third is what share of waking time
+is spent with the eyes actually shut, meaning inside the brief closed
+pause at the bottom of the blink, and only on blinks that close
+completely. The second and third quantities differ by more than an order
+of magnitude, and much of the confusion in popular versions of this
+calculation comes from quoting one while describing the other.
+
+The quantities reported here are time shares and counts, and they should
+be named as such. A time share is the fraction of waking time spent in a
+state. It equals the probability that a randomly chosen waking instant
+falls in that state only under uniform sampling of instants across the
+waking day, which is an ergodicity assumption about how the sampling is
+done rather than a property of blinking. If instants are sampled at
+moments chosen by attention, for example at the ends of sentences or
+during conversation pauses, the sampled share will differ from the time
+share, because blinks are not sprinkled uniformly over a day. They
+cluster at cognitive breakpoints and thin out during focused reading.
+Every percentage in this paper is a time share unless it is explicitly
+called something else.
+
+The headline result also needs its sampling assumption stated plainly.
+The lifetime count describes a reference person who follows the central
+activity pattern of this study for 65 adult-equivalent
+years. It is not a prediction for any individual, because individual
+blink rates vary widely and the distribution across people is skewed,
+with a long tail of frequent blinkers \cite{bentivoglio,doughty2001}. A
+mean over people and a typical person are different quantities here, and
+the paper reports the mean pattern while flagging where the skew matters.
+
+\section{What Is Known Before Any Modelling}
+\subsection{Blink Rate Depends on the Task}
+The single most important fact in the literature used here is that there
+is no such thing as the blink rate. There is a blink rate for reading, a
+blink rate for conversation, and a blink rate for resting quietly, and
+they differ by factors rather than by percentages. In the input study
+for this paper, 150 healthy volunteers were videotaped while resting
+quietly, reading a short passage, and talking freely, and the mean rates
+were 17, 4.5, and 26 blinks per minute respectively \cite{bentivoglio}.
+Reading suppressed blinking to about a quarter of the resting rate, and
+conversation raised it to about one and a half times the resting rate.
+Two thirds of the volunteers showed the ordering conversation above rest
+above reading, which means the ordering is a property of most people
+rather than an artefact of averaging unlike subgroups.
+
+A review of three kinds of spontaneous eyeblink activity reached the
+same qualitative conclusion and put wide normal ranges around each task,
+with reading between 1.4 and 14.4 blinks per minute, primary gaze
+between 8.0 and 21.0, and conversation between 10.5 and 32.5
+\cite{doughty2001}. Those ranges describe variation across normal
+adults, not uncertainty in a mean, and the distinction matters for the
+uncertainty treatment later. A range across people tells us that one
+person may blink three times as often as another while both are normal.
+It does not tell us that the population mean is uncertain by that much.
+Confusing the two would inflate the interval on the lifetime count until
+it described the spread of individuals while claiming to describe the
+uncertainty of the estimate.
+
+The mechanism behind the task effect is attention. Blinking interrupts
+vision, so the visual system postpones blinks while information is
+arriving and releases them when the cost of a brief blackout is low.
+That is why reading suppresses blinking even though the eyes would
+prefer more frequent tear film renewal, and why conversation, which
+supplies natural pauses, permits a high rate. For the purposes of this
+paper the mechanism matters because it means the activity mix of a day
+is not a minor correction to a fixed rate. It is the main determinant of
+the daily count, ahead of any physiological constant.
+
+\subsection{Blink Duration Has Phases}
+A blink is not an instant of closure. It is a movement with a closing
+phase, a closed pause, and a reopening phase, and the phases have very
+different durations. Phase measurements for spontaneous blinks give a
+closing duration of about 71.5 ms, a pause of about 13.7 ms, and a
+reopening duration of about 171.5 ms, for a total cycle of about
+256.7 ms \cite{phases}. Reopening is the slow part. The eyes spend most
+of the blink cycle neither open nor shut but in transit, with the lid
+partway down or partway up. Any statement of the form ``we spend X
+percent of our lives with our eyes closed because of blinking'' therefore
+needs to say whether X counts the whole cycle or only the pause. The two
+answers differ by a factor of about nineteen before incomplete blinks
+are considered at all.
+
+Incomplete blinks widen the gap further. In many spontaneous blinks the
+lids do not meet, so there is no moment of full closure to count.
+Reported incomplete shares vary with the task and the measurement
+method, from about a third of spontaneous blinks in a small high-speed
+imaging study \cite{incomplete1} to about half while viewing video in a
+small smartphone camera study \cite{incomplete2}. This paper treats the
+complete fraction as an assumed input centred at 0.60 and varied between
+0.50 and 0.68, and applies it only to the closed pause. The full cycle
+time is spent mid-blink whether or not the lids meet, so completeness
+does not discount the cycle share. Splitting the modelled thing into a
+cycle quantity and a closure quantity, with different inputs and
+different uncertainties, is the structural decision on which the rest of
+the paper rests.
+
+\subsection{The Popular Daily Total Is Arithmetic}
+Popular sources commonly state that people blink 14,400 to
+19,200 times a day. That range is exactly 15 to 20 blinks per
+minute multiplied by 16 waking hours \cite{popular}. It is a
+multiplication, not a count. Nobody in that chain of citation wore a
+counter for a day. The range is not wrong as arithmetic, but it carries
+no independent information about a real day, because it assumes a single
+rate holds across reading, conversation, walking, and staring out of a
+window. Comparing a model against it would be a transcription check
+against the same kind of arithmetic the model performs, so this paper
+does not use it as a reality check. It is reported here only so that the
+reader can see where the familiar number comes from and why agreement
+with it would prove nothing.
+
+A related error multiplies a waking rate by 24 hours and reports
+28,800 blinks a day at 20 per minute. Sleeping hours contribute
+no blinks in the sense counted here, because the eyes are already
+closed and the spontaneous blink cycle is a waking behaviour. The
+correct multiplier is waking time, which is why sleep duration is an
+input to the model rather than a footnote.
+
+\section{Method}
+\subsection{Estimands}
+Three estimands are defined before any numbers are computed. The first
+is the blink count over a day, a year, and a lifetime for the reference
+pattern. The second is the waking time share spent inside the blink
+cycle. The third is the waking time share spent in the fully closed
+pause of complete blinks. The first estimand is a count. The second and
+third are time shares. None of the three is a probability that a person
+is blinking when looked at, for the sampling reason given in the
+introduction, and none is a measure of lost vision, because vision is
+partly preserved during the closing and reopening phases and the brain
+suppresses the blackout in any case. The paper measures eyelid time,
+not visual loss, and the two should not be conflated in either direction.
+
+\subsection{Activity Weighting}
+The waking day is divided into three activity classes. Focused reading
+and screen use form the first class, conversation forms the second, and
+everything else forms the third. The third class is assigned the resting
+rate, which is a modelling choice rather than a measurement, since
+everything else includes walking, cooking, driving, and looking at
+things without reading them. The held-out evidence below suggests
+walking in particular carries a much higher rate than rest, so assigning
+the resting rate to the whole remainder is likely to bias the count
+downward. That bias is named here and quantified in the stress cases
+rather than hidden inside a definition.
+
+The central time shares are 35 percent focused, 15 percent conversation,
+and 50 percent other. These shares are assumed. No source used in this
+study measured the division of a general waking day into these three
+classes, and inventing a citation for them would be worse than labelling
+them. Because the shares describe how people choose to spend time, they
+are a preference axis in the sense that varying them describes different
+lives rather than measurement error. A person who reads and works at a
+screen for most of the day and a person who talks for most of the day
+have genuinely different blink counts, and the stress cases report both
+rather than averaging them into a false central certainty. Prevalence
+and use are separated here by construction. The rates say how often
+blinking happens inside an activity, and the shares say how much of the
+day the activity occupies, and the two are never blended into a single
+unlabelled factor.
+
+The activity-weighted rate is
+\begin{equation}
+R = s_f r_f + s_c r_c + s_o r_o,
+\end{equation}
+where $s$ denotes a waking time share and $r$ a task blink rate in
+blinks per minute, with subscripts for focused, conversation, and other.
+At the central inputs the three terms contribute 1.57,
+3.9, and 8.5 blinks per minute respectively,
+giving $R = $ 14.0 blinks per minute. The contributions already tell
+the story of the paper. Focused time occupies 35 percent of the day but
+supplies only about 11 percent of the blinks.
+Conversation occupies 15 percent of the day and supplies about
+28 percent of the blinks. The unglamorous remainder
+supplies about 61 percent of all blinks, which means
+the lifetime count is mostly decided by what blinking does during
+ordinary unclassified time, the very quantity measured least directly.
+
+\begin{table}[t]
+\caption{Model Inputs}\label{tab:inputs}\centering\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Input & Value & Basis\\\midrule
+Reading rate & 4.5 /min & Sourced \cite{bentivoglio}\\
+Conversation rate & 26 /min & Sourced \cite{bentivoglio}\\
+Rest rate, for other time & 17 /min & Sourced \cite{bentivoglio}\\
+Focused time share & 0.35 & Assumed, varied\\
+Conversation time share & 0.15 & Assumed, varied\\
+Other time share & 0.50 & Assumed remainder\\
+Sleep, work and free days & 7.59, 8.24 h & Sourced \cite{sleep}\\
+Waking time & 16.2 h/day & Derived\\
+Lifespan & 73.3 years & Sourced \cite{who}\\
+Full blink cycle & 256.7 ms & Sourced \cite{phases}\\
+Closed pause & 13.7 ms & Sourced \cite{phases}\\
+Complete blink fraction & 0.60 & Assumed \cite{incomplete1,incomplete2}\\
+Childhood scaling & Table \ref{tab:bands} & Assumed, varied\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Waking Time and Lifespan}
+Sleep duration comes from a nationally representative survey analysis of
+9004 adults, which reported mean sleep of 7.59 hours on workdays and
+8.24 hours on free days \cite{sleep}. Weighting five workdays and two
+free days gives 7.78 hours of sleep and 16.2 waking hours
+per day. The five and two weighting is itself an assumption about the
+shape of a week, and it is a mild one, since moving between the workday
+and free day values changes waking time by under 4 percent either way.
+Self-reported sleep is also known to differ from measured sleep, and the
+survey population is adults in one country, so the waking day used here
+is a reference day rather than a universal constant. The Monte Carlo
+treatment varies waking time with a standard deviation of half an hour
+to carry that doubt into the interval.
+
+Lifespan is set to 73.3 years, the global life expectancy at birth for
+2023 \cite{who}. Life expectancy at birth is a period measure built from
+age-specific mortality in a single year. It is not a forecast of how
+long a newborn will live, and it is not the expected remaining life of an
+adult who has already survived childhood. Using it as the length of the
+reference life is a convention that keeps the headline tied to a sourced
+number, and the stress cases include an 80 year life so the reader can
+rescale. The count scales almost linearly with lifespan once childhood
+is passed, so rescaling is honest arithmetic rather than a new model.
+
+\subsection{Age Bands}
+Applying the adult pattern to a whole life would overstate the count,
+because children blink less often and sleep longer. The life is
+therefore divided into four bands, shown in Table \ref{tab:bands}, each
+with an assumed waking day and an assumed rate multiplier relative to
+the adult pattern. The multipliers are assumptions informed by the
+general finding that blink rate rises from infancy toward adult values,
+not measurements taken from a single study, and they are varied jointly
+in the uncertainty treatment. Their total effect is modest. The four
+bands sum to 65 adult-equivalent years inside a 73.3 year
+life, and the adult band supplies about 85.4 percent of all
+blinks. Childhood assumptions can move the headline by a few percent,
+not by a factor, which is why the paper spends its doubt budget on the
+activity mix instead.
+
+\begin{table}[t]
+\caption{Age Bands and Blink Counts at Central Inputs}
+\label{tab:bands}\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Age & Years & Wake h & Multiplier & Blinks\\\midrule
+0 to 2 & 3 & 11.0 & 0.30 & 3.0M (0.9\%)\\
+3 to 12 & 10 & 13.0 & 0.60 & 23.9M (7.4\%)\\
+13 to 17 & 5 & 14.5 & 0.90 & 20.0M (6.2\%)\\
+18 to 73.3 & 55.3 & 16.2 & 1.00 & 274.8M (85.4\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Uncertainty Treatment}
+Joint uncertainty is propagated by Monte Carlo simulation with 200000
+draws and a fixed seed. Task rates are drawn from truncated normal
+distributions centred on the sourced means, with spreads chosen to
+reflect disagreement between studies about the mean rather than the much
+wider spread across individuals. Time shares are drawn around the
+central division and renormalised so they sum to one in every draw.
+Waking time, lifespan, blink duration, pause duration, complete
+fraction, and the childhood scaling are drawn jointly, so the lifetime
+interval reflects all of them acting together rather than one at a time.
+Every reported quantity, including the closed pause total, gets the
+same joint treatment. No quantity is quoted as a bare point estimate
+while another receives a full interval.
+
+The spreads deserve one plain sentence each. The reading rate spread is
+wide because studies disagree about reading more than about any other
+task, for reasons the reality check makes concrete. The conversation
+and rest spreads are narrower because those means are more stable across
+studies. The lifespan spread of three years describes variation in the
+length of the reference life, not uncertainty in the sourced global
+figure. These are modelling judgements, recorded in the code, and a
+reader who disagrees with a spread can change it and rerun the build.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_rates.pdf}
+\caption{Task blink rates used as model inputs beside held-out
+measurements of the same tasks. The dashed line is the activity-weighted
+rate at central inputs. The held-out reading and conversation values
+come from a natural setting study \cite{insitu}, and the held-out relaxed
+value from an office worker study \cite{tsubota}.}
+\label{fig:rates}
+\end{figure}
+
+\section{Checks}
+\subsection{A Measurement Not Used in the Fit}
+The reality check uses a study that measured blinking with a wearable
+eye tracker during six reading tasks and two non-reading tasks in 24
+students \cite{insitu}. None of its numbers entered the model. The model
+was built from the earlier videotaped task rates, and the check asks
+whether those rates predict the pattern found by a different method, in
+a different setting, decades later. The check can fail, and in part it
+does.
+
+The model input rates imply a conversation to reading ratio of
+5.8. The held-out measurement gives 32.4 blinks per minute in
+conversation and 10.7 while reading, a ratio of 3.0. The
+input contrast is therefore overstated by a factor of 1.9
+against this check. Looking at the levels rather than the ratio, the
+model reading rate underpredicts the held-out reading rate by a factor
+of 2.4, while the model conversation rate underpredicts the
+held-out conversation rate by a factor of only 1.25. The
+failure is concentrated in the reading rate. Reading a short passage
+under videotaping in a laboratory suppresses blinking far more than
+reading ordinary material while wearing an eye tracker, which is
+plausible if the laboratory task was unusually absorbing or the
+measurement setting itself discouraged blinking.
+
+The direction of the resulting bias is clear even though its size is
+not. If the held-out reading rate is closer to everyday focused time,
+the central lifetime count is too low. Substituting the held-out reading
+and conversation rates while holding the other class at the resting rate
+raises the lifetime count to 394 million, as reported in the
+stress cases. That substitution is a stress case rather than a revised
+headline, because the held-out study measured students in specific tasks
+and its walking rate of 31.3 blinks per minute warns against treating
+any of its task values as all-day values. A day spent entirely at the
+walking rate would be a day spent entirely walking.
+
+A second held-out comparison points the other way and partly rehabilitates
+the input rates. In an office worker study, blink rate was 22 per minute
+relaxed, 10 while reading a book, and 7 at a screen \cite{tsubota}. The
+model reading to rest ratio is 0.26. The held-out screen to
+relaxed ratio is 0.32, which is close, while the held-out
+book to relaxed ratio is 0.45, which is not. Screen reading
+in that study behaved much as the model input reading rate behaves
+relative to rest, and book reading did not. Taken together, the two
+held-out studies say that the suppression of blinking during focused
+visual work is real and large, that its exact size depends on the task
+and the setting, and that the input study sits at the strong suppression
+end of the measured range. The reality check therefore passes on
+direction and order of magnitude and fails on the precise task contrast.
+Both halves of that sentence belong in the record.
+
+\subsection{What No Check Can Currently Do}
+No source found for this paper counted blinks across a full ordinary
+day in a general population. Task studies measure minutes. Popular
+totals multiply a rate by waking hours. Until a wearable counter is
+worn through ordinary days by a representative sample, the daily total
+in this paper is a model output checked only at the level of its task
+ingredients, and the abstract says so rather than dressing the popular
+range up as an independent measurement. The absence is itself
+informative. Blinking is easy to measure for five minutes and tedious
+to measure for sixteen hours, so the literature is rich exactly where
+the lifetime question needs it least and thin exactly where it needs it
+most.
+
+\subsection{The Reciprocal Trap}
+A tempting shortcut converts a mean interblink interval into a rate by
+taking its reciprocal, or converts a rate into an interval the same way.
+At the central weighted rate the reciprocal interval is 4.3
+seconds. That number is the mean spacing implied by the rate, but the
+mean of measured intervals in a skewed distribution is not the reciprocal
+of the mean rate, because long gaps contribute heavily to a mean interval
+while contributing nothing to a count. Studies that report both
+quantities show the gap plainly, with mean intervals far longer than the
+reciprocal of the mean rate \cite{insitu}. This paper therefore works
+with rates throughout and treats intervals as derived descriptions only.
+Anyone checking the model against a reported mean interval without that
+correction would manufacture a disagreement out of a definition.
+
+\section{Results}
+\subsection{The Headline Count}
+At central inputs the activity-weighted rate is 14.0 blinks per
+minute, the daily count is 13,604 blinks, the annual count is
+4.97 million blinks, and the lifetime count is 322
+million blinks. The daily count sits below the popular range, and the
+reason is visible in the weighting. The popular range applies a resting
+or near-resting rate to the whole waking day. The weighted rate applies
+a suppressed rate to the focused third of the day, and that single
+change pulls the daily total down by roughly the amount the popular
+range overstates it. Whether the true daily total is below the popular
+range depends on whether everyday focused time really suppresses
+blinking as strongly as the input study found, which is exactly what the
+reality check questioned. The honest summary is that 13,604 is the
+count implied by the input rates and the assumed day, the held-out rates
+imply a count nearer the popular range, and the difference between those
+statements is the current state of knowledge rather than an error to be
+averaged away.
+
+For scale, applying the adult pattern to all 73.3 years without age
+bands would give 364 million blinks. The age bands
+remove about a tenth of that total. The bounds of the activity weighting
+are also instructive. A hypothetical life spent entirely in focused
+reading during waking hours would accumulate 104 million
+blinks, and a life spent entirely in conversation would accumulate
+598 million. Nobody lives either life, but the bounds show
+that the activity mix alone can move the lifetime count across a factor
+of about six, which dwarfs every physiological input in the model.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_cumulative.pdf}
+\caption{Cumulative blinks by age at central inputs. The curve steepens
+in adulthood because both waking hours and the rate multiplier reach
+their adult values, and most of the lifetime total accumulates after
+age 18.}
+\label{fig:cumulative}
+\end{figure}
+
+\subsection{Time Spent Mid-Blink}
+The waking time share inside the blink cycle is 6.0 percent
+at central inputs. Over the reference life that share accumulates to
+2.6 years spent with the eyelids in motion. The figure
+sounds large because it is large, and it is worth pausing on why it does
+not feel large. The cycle is a quarter of a second. Fourteen cycles a
+minute is three and a half seconds of eyelid motion per minute. Nobody
+experiences three and a half seconds per minute as a loss, because the
+motion is brief, expected, and edited out of awareness. Accumulated over
+decades without discounting, brief and unnoticed becomes years. The
+arithmetic is the same arithmetic that makes a lifetime of sleep sound
+shocking, applied to a much smaller daily share.
+
+The fully closed pause tells the opposite story. At 0.19
+percent of waking time, it accumulates to about 31 days
+over the reference life. A month of actual closure, spread across
+322 million events of about fourteen milliseconds each, and
+only on the complete fraction of them. Quoting the cycle figure while
+calling it time with eyes closed overstates closure by a factor of about
+thirty. Quoting the pause figure while calling it time spent blinking
+understates eyelid motion by the same factor. Both errors circulate,
+and the split between the two quantities is the main conceptual result
+of this paper. The eyelids are busy for years and shut for a month.
+
+A neighbouring baseline helps calibrate the cycle share. Sleep occupies
+about a third of life. The blink cycle occupies about 6.0
+percent of waking time, which is about 4 percent of all time once sleep
+is included. Blinking is therefore a minor but not negligible claimant
+on the visual day, roughly an eighth as large a share as sleep itself,
+delivered in fragments too short to notice.
+
+\subsection{Joint Uncertainty}
+Across the Monte Carlo draws, the lifetime count has a median of
+321 million, with a fifth to ninety-fifth percentile range
+of 240 million to 408 million. The daily count
+ranges from 10,290 to 17,036 over the same percentiles.
+The cycle time share ranges from 4.0 percent to
+8.2 percent, the accumulated cycle time from
+1.7 years to 3.6 years, and the fully closed
+total from 1 days to 62 days. The interval
+on the lifetime count spans a factor of about 1.7, which is the honest
+precision of the question given present measurements. A headline quoted
+to three significant figures would be theatre. The central value is
+reported to the nearest million because the inputs support roughly that
+and no more.
+
+Variance attribution identifies where the uncertainty lives. The
+other rate accounts for about 62 percent of the
+variance in the logarithm of the lifetime count, and the
+conversation rate for about 11 percent. The dominance
+of the other class rate is the quantitative form of the earlier
+observation that most blinks happen during unclassified time. Improving
+the reading rate measurement, which is where studies visibly disagree,
+would narrow the interval less than measuring what blinking does during
+the ordinary remainder of the day, which is where studies are silent.
+Disagreement is visible and silence is not, so research effort and
+uncertainty are allocated in opposite directions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_mc.pdf}
+\caption{Monte Carlo distribution of the lifetime blink count under
+joint uncertainty in rates, time shares, waking time, lifespan, and
+childhood scaling. Vertical lines mark the fifth, fiftieth, and
+ninety-fifth percentiles.}
+\label{fig:mc}
+\end{figure}
+
+\subsection{Stress Tests}
+Table \ref{tab:stress} varies each load-bearing assumption in turn. The
+preference axis comes first. Reducing focused time to 15 percent of the
+waking day raises the lifetime count to 379 million, and
+raising it to 60 percent lowers the count to 250 million. The
+headline therefore depends on how a life is spent at the level of tens
+of percent, and any use of the central figure for a specific person
+should start by asking how that person spends the day. Conversation
+share matters less over its plausible range, moving the count between
+301 million and 353 million, because conversation is a
+smaller slice of the day even though its rate is the highest.
+
+Two stress cases reconcile inconsistencies between sources. The input
+study prints percentage changes beside its means, and those percentages
+do not match the means. A fall from 17 to 4.5 is a fall of about 74
+percent, not the printed 55.08 percent, and a rise from 17 to 26 is a
+rise of about 53 percent, not the printed 99.70 percent
+\cite{bentivoglio}. The percentages were presumably computed on a
+different summary of a skewed distribution, such as a geometric mean,
+but the paper does not say so in the abstract. This study uses the
+printed means throughout, and the stress case using the
+percent-implied rates of about 7.6 and 33.9 per minute gives
+374 million lifetime blinks. The unit split is stated plainly
+so the case can be recomputed. Means in the headline, percent-implied
+rates in the stress case, and a difference of about a sixth in the
+answer. A reader who trusts the percentages over the means should use
+the stress figure.
+
+The remaining cases substitute whole rate sets from other sources. The
+held-out in situ rates give 394 million. The screen and relaxed
+rates from the office worker study, with conversation held at the input
+value, give 399 million. The midpoints of the normal ranges in
+the review give 305 million, close to the central figure, which
+is reassuring about the centre and uninformative about the spread, since
+midpoints of wide ranges are a weak instrument. An 80 year lifespan
+gives 355 million. Using the voluntary blink duration of
+283.5 ms instead of the spontaneous duration leaves the count unchanged
+and raises the cycle share to 6.6 percent, which is a
+reminder that duration assumptions move the time share and never the
+count. Across every case except the deliberate bounds, the lifetime count
+stays in the low hundreds of millions and the cycle share stays in the
+single digits of percent. The headline survives as an order of magnitude
+and as a range. It does not survive as a precise figure, and it was
+never entitled to.
+
+\begin{table}[t]
+\caption{Stress Cases}\label{tab:stress}\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+Case & Rate /min & Life (M) & Cycle \%\\\midrule
+Central & 14.0 & 322 & 6.0\\
+Focused 15\% & 16.5 & 379 & 7.0\\
+Focused 60\% & 10.8 & 250 & 4.6\\
+Conversation 5\% & 13.1 & 301 & 5.6\\
+Conversation 30\% & 15.3 & 353 & 6.6\\
+Percent-implied rates & 16.3 & 374 & 7.0\\
+Held-out in situ rates & 17.1 & 394 & 7.3\\
+Screen and relaxed rates & 17.4 & 399 & 7.4\\
+Review range midpoints & 13.2 & 305 & 5.7\\
+Lifespan 80 years & 14.0 & 355 & 6.0\\
+Voluntary duration & 14.0 & 322 & 6.6\\
+All focused bound & 4.5 & 104 & 1.9\\
+All conversation bound & 26.0 & 598 & 11.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_focused.pdf}
+\caption{Lifetime blink count against the share of waking time spent in
+focused reading or screen use, with conversation share held at its
+central value. The curve is the preference axis of the model. Different
+lives sit at different points on it, and the central point is a
+convention rather than a measurement.}
+\label{fig:focused}
+\end{figure}
+
+\section{What Could Be Wrong}
+The weakest input is the division of the waking day. It is assumed, it
+is load-bearing, and the stress cases show it moving the answer by tens
+of percent across plausible lives. The second weakness is the resting
+rate standing in for all other time. The held-out walking rate suggests
+ordinary active time blinks faster than rest, so the other class is
+probably understated, and since that class supplies most blinks, the
+understatement matters more than its quiet appearance in the inputs table
+suggests. Both weaknesses push in the same direction. A day with less
+focused time than assumed, or with faster blinking during ordinary time
+than rest implies, produces more blinks than the headline. The central
+figure is more likely low than high, and the interval should be read
+with that asymmetry in mind even though the Monte Carlo distribution
+itself is roughly symmetric.
+
+The flip threshold for the qualitative conclusion is worth stating. The
+claim that the cycle share is a single digit percentage of waking time
+would fail only if the weighted rate exceeded about 23 blinks per minute
+at the central duration, which requires a day dominated by conversation
+and active time with almost no focused suppression. The claim that fully
+closed time is measured in weeks rather than years is far more robust,
+since it would require the pause to be thirty times longer than measured
+to reach the cycle figure. The count claim is the fragile one. The
+closure claim is the sturdy one. Papers usually arrange the opposite.
+
+Individual variation is the final caveat, and it is not small. Normal
+ranges for each task span factors of three or more across people
+\cite{doughty2001}, and the distribution is skewed toward frequent
+blinkers. Two people with identical days can differ in lifetime blinks
+by more than the entire Monte Carlo interval reported here, because that
+interval describes uncertainty about the reference pattern and not the
+spread of persons around it. The headline is a statement about a
+pattern, and applying it to a person without measuring that person is a
+category error the paper declines to make on the reader's behalf.
+
+\section{Limitations}
+\begin{itemize}
+\item No full-day blink count in a general population was found, so the
+daily and lifetime totals are checked only through their task
+ingredients. The held-out check failed on the task contrast by a factor
+of 1.9, and that failure is reported rather than fitted away.
+\item The activity shares and childhood multipliers are assumed. They are
+labelled, varied, and recorded in the inputs file, but labelling an
+assumption does not convert it into a measurement.
+\item The other activity class uses the resting rate. Walking and other
+active time probably blink faster, so the count is likely biased low.
+\item Blink duration comes from phase measurements in a specific study
+setting. Duration varies with fatigue, task, and completeness, and the
+model carries only a spread around one central value.
+\item The complete blink fraction is assumed from small studies with
+different tasks and methods. It affects only the closed pause total,
+which is also the quantity with the widest relative uncertainty.
+\item Sleep and lifespan inputs describe reference populations. A life
+with different sleep, different length, or different health will differ
+in ways the model can rescale but not predict.
+\item Reflex and voluntary blinks are not counted separately. They are
+rare beside spontaneous blinks in ordinary time, but a dusty or windy
+life would add counts the model does not see.
+\end{itemize}
+
+\section{Conclusion}
+A reference life of 73.3 years contains about 322 million
+blinks at central inputs, with a joint uncertainty range of
+240 million to 408 million. About
+2.6 years of waking life are spent inside the blink cycle,
+which is 6.0 percent of waking time, while only about
+31 days are spent with the eyes fully shut. The eyelids
+are in motion for years and closed for a month, and keeping those two
+quantities apart is the difference between a startling true statement
+and a startling false one. The activity mix of the day decides the count
+more than any property of the eye, focused time suppresses blinking
+enough to pull the daily total below the popular arithmetic range at the
+input rates, and the held-out evidence says that suppression is probably
+overstated for everyday reading. The measurement that would most change
+the answer is a full waking day of blink counting, with activity logged
+alongside, in a general population sample. One such dataset would replace
+the assumed day division and the resting rate proxy at a stroke, which
+are the two inputs carrying most of the uncertainty, and would turn this
+paper's central convention into a measurement.
+
+\appendices
+\section{Reproducing the Results}
+The repository for this paper is
+\url{https://github.com/walker-muse/lifetime-blink-problem}. The build
+script reruns the model, redraws the figures from the results files,
+runs the checker pass, fills the computed numbers into the text from the
+results, and compiles the PDF, in that order. The model code lives in
+the src directory, the inputs in the data directory, and the outputs in
+the results directory. The claims file in the results directory ties
+each sourced claim to its source, the supporting value, the date it was
+read, and how it was read, including which claims were read second hand.
+The checker recomputes the headline numbers by an independent route,
+verifies the reality check arithmetic, checks that the Monte Carlo
+interval is ordered and consistent with the central value, and scans the
+public text for personal information. Random seeds are fixed, so a rerun
+reproduces the same numbers.
+
+\begin{thebibliography}{00}
+\bibitem{bentivoglio} A. R. Bentivoglio et al., ``Analysis of blink rate
+patterns in normal subjects,'' \emph{Movement Disorders}, vol. 12, no. 6,
+pp. 1028--1034, 1997, doi: 10.1002/mds.870120629.
+\bibitem{doughty2001} M. J. Doughty, ``Consideration of three types of
+spontaneous eyeblink activity in normal humans: during reading and video
+display terminal use, in primary gaze, and while in conversation,''
+\emph{Optometry and Vision Science}, vol. 78, no. 10, pp. 712--725, 2001,
+doi: 10.1097/00006324-200110000-00011.
+\bibitem{insitu} N. C. Chidi-Egboka et al., ``Blink rate measured in situ
+decreases while reading from printed text or digital devices, regardless
+of task duration, difficulty, or viewing distance,'' \emph{Investigative
+Ophthalmology and Visual Science}, vol. 64, no. 2, p. 14, 2023,
+doi: 10.1167/iovs.64.2.14.
+\bibitem{tsubota} K. Tsubota and K. Nakamori, ``Dry eyes and video display
+terminals,'' \emph{New England Journal of Medicine}, vol. 328, p. 584,
+1993, doi: 10.1056/NEJM199302253280817.
+\bibitem{phases} ``Blink kinematic variables: duration of each phase for
+voluntary and spontaneous blinks,'' phase table, \emph{Sensors}, 2019.
+Values as tabulated in the open access full text table.
+\bibitem{sleep} H. Di et al., ``Evaluation of sleep habits and
+disturbances among US adults, 2017-2020,'' \emph{JAMA Network Open},
+vol. 5, no. 11, e2240788, 2022, doi: 10.1001/jamanetworkopen.2022.40788.
+\bibitem{who} World Health Organization, ``Life expectancy and healthy
+life expectancy,'' Global Health Observatory, 2023 estimates. Global life
+expectancy at birth 73.3 years in 2023.
+\bibitem{incomplete1} ``High-speed infrared imaging analysis of
+spontaneous versus reflex blinking,'' \emph{Clinical and Experimental
+Optometry}. Incomplete share of spontaneous blinks about 32 percent.
+\bibitem{incomplete2} ``Analysis of spontaneous eyelid blink dynamics
+using a 240 frames per second smartphone camera,'' incomplete share
+about 50 percent while viewing video.
+\bibitem{popular} ``How many times do you blink a day,'' popular health
+summary stating 15 to 20 blinks per minute and 14400 to 19200 blinks
+daily. Used only as the derived claim under test.
+\end{thebibliography}
+\end{document}
