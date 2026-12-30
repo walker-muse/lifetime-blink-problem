@@ -1,0 +1,15 @@
+input,value,unit,basis
+reading blink rate,4.5,blinks/min,sourced ref 1 short passage mean
+conversation blink rate,26,blinks/min,sourced ref 1 free talking mean
+rest blink rate,17,blinks/min,sourced ref 1 resting quietly mean
+focused waking time share,0.35,share,assumed preference axis varied 0.15 to 0.60
+conversation waking time share,0.15,share,assumed varied 0.05 to 0.30
+other waking time share,0.50,share,assumed remainder
+sleep workdays,7.59,hours,sourced ref 6
+sleep free days,8.24,hours,sourced ref 6
+lifespan,73.3,years,sourced ref 7 global life expectancy at birth 2023
+full spontaneous blink duration,256.7,ms,sourced ref 5 phase sum
+closed pause duration,13.7,ms,sourced ref 5
+complete blink fraction,0.60,share,assumed from incomplete shares in refs 8 and 9
+age band multipliers,0.30/0.60/0.90/1.00,ratio,assumed childhood scaling stress tested jointly
+age band waking hours,11/13/14.5/16.2,hours,assumed for pre-adult bands
