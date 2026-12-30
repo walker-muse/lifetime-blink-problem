@@ -1,0 +1,222 @@
+{
+ "rate": 13.975,
+ "daily": 13604.06357142857,
+ "annual": 4968884.219464285,
+ "lifetime": 321683341.7801249,
+ "lifetime_m": 321.6833417801249,
+ "sleep_h": 7.775714285714287,
+ "wake_h": 16.224285714285713,
+ "cycle_share_pct": 5.9789708333333325,
+ "closed_share_pct": 0.19145749999999997,
+ "cycle_years": 2.616679146543402,
+ "closed_days": 30.60459571102577,
+ "adult_equiv_years": 64.73955269877607,
+ "adult_all_life_m": 364.2192132867321,
+ "contrib_read": 1.575,
+ "contrib_conv": 3.9,
+ "contrib_other": 8.5,
+ "checks": {
+  "pred_conv_read_ratio": 5.777777777777778,
+  "heldout_conv_read_ratio": 3.02803738317757,
+  "ratio_overstatement": 1.9080932784636488,
+  "read_underpredict_factor": 2.3777777777777778,
+  "conv_underpredict_factor": 1.2461538461538462,
+  "pred_read_rest_ratio": 0.2647058823529412,
+  "heldout_screen_relaxed_ratio": 0.3181818181818182,
+  "heldout_book_relaxed_ratio": 0.45454545454545453,
+  "mean_interval_s": 4.293381037567084,
+  "popular_low": 14400,
+  "popular_high": 19200,
+  "wrong_24h": 28800
+ },
+ "scenarios": [
+  {
+   "name": "Central",
+   "rate": 13.975,
+   "daily": 13604.06357142857,
+   "lifetime_m": 321.6833417801249,
+   "cycle_share_pct": 5.9789708333333325,
+   "cycle_years": 2.616679146543402
+  },
+  {
+   "name": "Focused share 15 pct (preference low)",
+   "rate": 16.474999999999998,
+   "daily": 16037.706428571426,
+   "lifetime_m": 379.22955676762496,
+   "cycle_share_pct": 7.0485541666666665,
+   "cycle_years": 3.0847791727586804
+  },
+  {
+   "name": "Focused share 60 pct (preference high)",
+   "rate": 10.85,
+   "daily": 10562.009999999998,
+   "lifetime_m": 249.75057304574997,
+   "cycle_share_pct": 4.641991666666667,
+   "cycle_years": 2.031554113774305
+  },
+  {
+   "name": "Conversation share 5 pct",
+   "rate": 13.075,
+   "daily": 12727.952142857142,
+   "lifetime_m": 300.96670438462496,
+   "cycle_share_pct": 5.593920833333332,
+   "cycle_years": 2.4481631371059023
+  },
+  {
+   "name": "Conversation share 30 pct",
+   "rate": 15.325,
+   "daily": 14918.230714285712,
+   "lifetime_m": 352.75829787337494,
+   "cycle_share_pct": 6.556545833333333,
+   "cycle_years": 2.8694531606996523
+  },
+  {
+   "name": "Percent-implied rates from ref 1",
+   "rate": 16.26509,
+   "daily": 15833.368039714285,
+   "lifetime_m": 374.39774637241453,
+   "cycle_share_pct": 6.958747671666667,
+   "cycle_years": 3.0454756221575408
+  },
+  {
+   "name": "Held-out in situ rates, other held at rest",
+   "rate": 17.104999999999997,
+   "daily": 16650.984428571424,
+   "lifetime_m": 393.73120294447483,
+   "cycle_share_pct": 7.318089166666665,
+   "cycle_years": 3.202740379364929
+  },
+  {
+   "name": "Screen and relaxed rates from ref 4",
+   "rate": 17.35,
+   "daily": 16889.48142857143,
+   "lifetime_m": 399.37073201325006,
+   "cycle_share_pct": 7.422908333333335,
+   "cycle_years": 3.248614181934028
+  },
+  {
+   "name": "Interval midpoints from ref 2",
+   "rate": 13.24,
+   "daily": 12888.57257142857,
+   "lifetime_m": 304.76475457379996,
+   "cycle_share_pct": 5.664513333333333,
+   "cycle_years": 2.4790577388361106
+  },
+  {
+   "name": "Lifespan 80 years",
+   "rate": 13.975,
+   "daily": 13604.06357142857,
+   "lifetime_m": 354.9748660505357,
+   "cycle_share_pct": 5.9789708333333325,
+   "cycle_years": 2.8874834624677574
+  },
+  {
+   "name": "Voluntary blink duration",
+   "rate": 13.975,
+   "daily": 13604.06357142857,
+   "lifetime_m": 321.6833417801249,
+   "cycle_share_pct": 6.603187499999999,
+   "cycle_years": 2.889865750078124
+  },
+  {
+   "name": "All focused, all day (bound)",
+   "rate": 4.5,
+   "daily": 4380.557142857143,
+   "lifetime_m": 103.58318697749999,
+   "cycle_share_pct": 1.92525,
+   "cycle_years": 0.8425800471874998
+  },
+  {
+   "name": "All conversation, all day (bound)",
+   "rate": 26.0,
+   "daily": 25309.885714285712,
+   "lifetime_m": 598.4806358699999,
+   "cycle_share_pct": 11.123666666666667,
+   "cycle_years": 4.868240272638888
+  }
+ ],
+ "mc": {
+  "rate": {
+   "p5": 10.619480624636152,
+   "p25": 12.590951620712676,
+   "p50": 13.978746358582551,
+   "p75": 15.375429617338076,
+   "p95": 17.397277225440043
+  },
+  "daily": {
+   "p5": 10290.11027431688,
+   "p25": 12224.877061206047,
+   "p50": 13595.209361456808,
+   "p75": 14993.55883529189,
+   "p95": 17035.648108001864
+  },
+  "lifetime_m": {
+   "p5": 239.96093975540992,
+   "p25": 286.77617579787585,
+   "p50": 320.7517354369976,
+   "p75": 355.9789733863338,
+   "p95": 408.24823016696365
+  },
+  "cycle_share_pct": {
+   "p5": 4.004312626557415,
+   "p25": 5.078541688135756,
+   "p50": 5.9087929617381345,
+   "p75": 6.809425939115938,
+   "p95": 8.218169905434616
+  },
+  "cycle_years": {
+   "p5": 1.7253770863515159,
+   "p25": 2.2054938281847587,
+   "p50": 2.579709154508245,
+   "p75": 2.990671018638079,
+   "p95": 3.642642004730354
+  },
+  "closed_days": {
+   "p5": 1.1004002229747283,
+   "p25": 17.40553518697477,
+   "p50": 29.15565443905303,
+   "p75": 41.876348227845966,
+   "p95": 62.32028910352448
+  }
+ },
+ "var_share": {
+  "other rate": 0.6181879258475063,
+  "conversation rate": 0.11321088747802015,
+  "reading rate": 0.09287752635725767,
+  "lifespan": 0.08407327520973268,
+  "waking hours": 0.03819244594039123,
+  "focused share": 0.023024735322457232,
+  "childhood scaling": 0.017520186177371593,
+  "conversation share": 0.012913017667263181
+ },
+ "bands": [
+  {
+   "label": "0 to 2",
+   "years": 3.0,
+   "wake_h": 11.0,
+   "mult": 0.3,
+   "blinks_m": 3.0319950375
+  },
+  {
+   "label": "3 to 12",
+   "years": 10.0,
+   "wake_h": 13.0,
+   "mult": 0.6,
+   "blinks_m": 23.888445749999995
+  },
+  {
+   "label": "13 to 17",
+   "years": 5.0,
+   "wake_h": 14.5,
+   "mult": 0.9,
+   "blinks_m": 19.98360365625
+  },
+  {
+   "label": "18 to 73.3",
+   "years": 55.3,
+   "wake_h": 16.224285714285713,
+   "mult": 1.0,
+   "blinks_m": 274.77929733637495
+  }
+ ]
+}
